@@ -1,0 +1,260 @@
+/* Test loading page: an always-dark scene with a liquid-glass orb. */
+.loading-page::before { display: none; }
+
+.scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+}
+.scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 20%, transparent 100%);
+}
+.scene .aurora { z-index: -3; opacity: .7; }
+.scene-streaks {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    opacity: .7;
+    pointer-events: none;
+}
+.scene .topbar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.scene .topbar::before { display: none; }
+
+.loading {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 24px 20px 72px;
+}
+
+.prep {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 440px);
+    text-align: center;
+}
+.prep h1,
+.card h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -.025em;
+}
+.card h1:focus { outline: none; }
+.hint { max-width: 46ch; color: var(--text-muted); }
+
+/* ---------- Liquid-glass orb ---------- */
+.orb {
+    --orb: 220px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--orb);
+    height: var(--orb);
+    margin-bottom: 28px;
+}
+.orb-orbit {
+    position: absolute;
+    inset: -22px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 50%;
+    animation: spin 9s linear infinite;
+}
+.orb-orbit i {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 14px 2px rgba(34, 211, 238, .55);
+}
+.orb-glass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 115%, rgba(124, 58, 237, .28), transparent 62%),
+        rgba(255, 255, 255, .035);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .14),
+        inset 0 18px 36px rgba(255, 255, 255, .07),
+        inset 0 -24px 48px rgba(0, 0, 0, .5),
+        0 48px 90px -34px rgba(124, 58, 237, .75);
+}
+.orb-liquid {
+    --level: 0;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(7% + var(--level) * .93%);
+    background: linear-gradient(180deg, #7C3AED 0%, #5B4BFF 55%, #3B2FD0 100%);
+    transition: height 700ms var(--ease-arrive);
+}
+.wave {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    width: 200%;
+    height: 18px;
+}
+.wave-front { fill: #7C3AED; animation: wave 3.2s linear infinite; }
+.wave-back { fill: rgba(192, 38, 211, .55); bottom: calc(100% + 2px); animation: wave 5.4s linear infinite reverse; }
+@keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.orb-bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.orb-bubbles i {
+    position: absolute;
+    bottom: -10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4);
+    animation: bubble 3.4s ease-in infinite;
+}
+.orb-bubbles i:nth-child(1) { left: 22%; animation-delay: .2s; }
+.orb-bubbles i:nth-child(2) { left: 41%; width: 4px; height: 4px; animation-delay: 1.4s; animation-duration: 2.8s; }
+.orb-bubbles i:nth-child(3) { left: 58%; width: 8px; height: 8px; animation-delay: .8s; animation-duration: 4s; }
+.orb-bubbles i:nth-child(4) { left: 72%; width: 5px; height: 5px; animation-delay: 2.1s; }
+.orb-bubbles i:nth-child(5) { left: 33%; width: 3px; height: 3px; animation-delay: 2.7s; animation-duration: 2.6s; }
+@keyframes bubble {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(6px, calc(var(--orb) * -.9)); opacity: 0; }
+}
+/* Specular highlights sit above the liquid, like light on a glass sphere. */
+.orb-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 34% 22% at 32% 20%, rgba(255, 255, 255, .5), transparent 70%),
+        radial-gradient(ellipse 12% 8% at 72% 30%, rgba(255, 255, 255, .25), transparent 70%),
+        radial-gradient(ellipse 70% 30% at 50% 104%, rgba(255, 255, 255, .1), transparent 70%);
+}
+.orb-value {
+    position: relative;
+    font-size: 3.25rem;
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -.03em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 18px rgba(10, 8, 40, .55);
+}
+
+/* Slim glass tube that carries the page's real progressbar. */
+.progress {
+    position: relative;
+    width: min(100%, 320px);
+    height: 6px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
+    overflow: hidden;
+}
+.progress-fill {
+    position: relative;
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4F5BFF, #7C3AED 55%, #22D3EE);
+    transition: width 100ms linear;
+}
+
+/* ---------- Result card ---------- */
+.card {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    width: min(100%, 480px);
+    padding: 40px 36px 36px;
+    border-radius: 28px;
+    text-align: center;
+}
+
+.done-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 6px;
+    border-radius: 24px;
+    background: var(--you-tint);
+    color: var(--brand-text);
+}
+.done-icon .i { width: 36px; height: 36px; }
+
+.home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 0 24px 0 20px;
+    border-radius: 14px;
+    background: var(--grad) 0% 50% / 180% 100%;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-stretch: 106%;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 16px 32px -14px var(--brand-glow);
+    transition: transform 120ms var(--ease-out), background-position 700ms var(--ease-out);
+}
+.home::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 240ms var(--ease-out);
+}
+.home:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+    .home:hover { background-position: 100% 50%; }
+    .home:hover::before { transform: translateX(-3px); }
+}
+
+@media (max-width: 560px) {
+    .orb { --orb: 180px; }
+    .orb-value { font-size: 2.75rem; }
+    .card { padding: 32px 20px 28px; border-radius: 22px; }
+    .prep h1, .card h1 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orb-orbit, .wave-front, .wave-back { animation: none; }
+    .orb-bubbles { display: none; }
+    .orb-liquid { transition: none; }
+}

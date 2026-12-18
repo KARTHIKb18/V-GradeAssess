@@ -1,0 +1,230 @@
+.splash-page { overflow: hidden; }
+.splash-page::before { display: none; }
+
+.splash {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    overflow: hidden;
+    isolation: isolate;
+}
+.splash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 100%);
+}
+.splash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 40%, rgba(0, 0, 0, .55) 100%);
+}
+.splash .streaks {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+.splash-scan {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 140px;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        transparent,
+        color-mix(in srgb, var(--brand) 18%, transparent) calc(100% - 2px),
+        var(--cyan) calc(100% - 2px));
+    transform: translateX(-200px);
+}
+
+.splash-core {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+}
+.motion-ok .splash-core { clip-path: inset(-60px 100% -60px -60px); }
+
+.splash-halo {
+    --halo-gap: 7px;
+    --halo-width: 2px;
+    --halo-blur: 26px;
+    --halo-glow: .7;
+    margin-bottom: 14px;
+}
+.splash-lens {
+    box-shadow: 0 0 0 1px var(--lens-ring), 0 28px 60px -20px rgba(0, 0, 0, .9);
+}
+.motion-ok .splash-lens { scale: .86; }
+
+.splash-word {
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    font-weight: 800;
+    font-stretch: 100%;
+    letter-spacing: -.035em;
+    line-height: 1;
+}
+
+.splash-tagline {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-stretch: 105%;
+}
+
+.splash-timing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+    margin-top: 22px;
+    padding: 12px 18px;
+    border-radius: 14px;
+}
+
+.splash-clock {
+    min-width: 7ch;
+    font-size: 1.125rem;
+    font-weight: 750;
+    font-stretch: 115%;
+    letter-spacing: .01em;
+    color: var(--text);
+    transition: color 300ms ease;
+}
+
+.splash-sectors {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.splash-sectors li {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+}
+.splash-sectors .bar {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    overflow: hidden;
+}
+.splash-sectors .bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0;
+    transform: translateX(-100%);
+}
+.splash-sectors .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 460ms var(--ease-out);
+}
+.splash-sectors li.active .bar::before {
+    opacity: 1;
+    animation: sector-sweep 900ms var(--ease-in-out) infinite;
+}
+.splash-sectors li.done .bar::before { opacity: 0; animation: none; }
+.splash-sectors li.done .bar::after { transform: scaleX(1); }
+.splash-sectors .micro { font-size: .6875rem; }
+
+@keyframes sector-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(260%); }
+}
+
+.splash-state {
+    min-width: 6ch;
+    text-align: left;
+    transition: color 300ms ease;
+}
+.is-ready .splash-clock,
+.is-ready .splash-state { color: var(--green); }
+
+/* Floating metric chips around the brand block. */
+.splash-floats {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.splash-scan { z-index: 1; }
+.float {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+}
+.float-card {
+    display: grid;
+    gap: 4px;
+    padding: 10px 16px 12px;
+    border-radius: 16px;
+    white-space: nowrap;
+    will-change: transform;
+    transition: opacity 420ms ease;
+}
+.float-card .micro { font-size: .6875rem; }
+.float-card b {
+    font-size: 1.625rem;
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -.01em;
+    line-height: 1;
+}
+.float-far .float-card {
+    filter: blur(.6px);
+    opacity: .78;
+}
+.float-far .float-card b { font-size: 1.25rem; }
+.motion-ok .float:not(.is-on) .float-card { opacity: 0; }
+
+.splash-noscript {
+    position: absolute;
+    bottom: 32px;
+}
+
+@media (max-width: 760px) {
+    .float-far { display: none; }
+    .float:nth-child(1) { --x: 24% !important; --y: 11% !important; }
+    .float:nth-child(2) { --x: 76% !important; --y: 13% !important; }
+    .float:nth-child(3) { --x: 50% !important; --y: 89% !important; }
+    .float-card b { font-size: 1.25rem; }
+}
+
+@media (max-width: 560px) {
+    .splash-lens { --size: 88px; }
+    .splash-timing { gap: 10px 14px; padding: 10px 14px; }
+    .splash-sectors .bar { width: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .splash-scan { display: none; }
+    .splash-sectors li.active .bar::before { animation: none; opacity: .6; transform: none; width: 100%; }
+}

@@ -1,0 +1,4 @@
+/* Login page specifics; the shared shell lives in auth-shell.css. */
+.sign-in { margin-top: 6px; }
+
+.auth-card .form-message { margin-top: -6px; }

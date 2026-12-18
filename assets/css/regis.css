@@ -1,0 +1,87 @@
+/* Register page specifics; the shared shell lives in auth-shell.css. */
+.auth-card-wide { width: min(100%, 660px); }
+
+.auth-register .stage-title { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+
+/* Section progress: each bar fills once its fieldset has no invalid fields. */
+.sectors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sectors li { display: grid; gap: 8px; }
+.sector-bar {
+    position: relative;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+    transition: background-color 240ms ease;
+}
+.sector-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 600ms var(--spring);
+}
+.sectors .micro { transition: color 240ms ease; }
+
+.auth-card:has(#fs-personal:focus-within) [data-seg="personal"] .sector-bar,
+.auth-card:has(#fs-contact:focus-within) [data-seg="contact"] .sector-bar,
+.auth-card:has(#fs-security:focus-within) [data-seg="security"] .sector-bar { background: var(--you-tint); }
+
+.auth-card:has(#fs-personal:focus-within) [data-seg="personal"] .micro,
+.auth-card:has(#fs-contact:focus-within) [data-seg="contact"] .micro,
+.auth-card:has(#fs-security:focus-within) [data-seg="security"] .micro { color: var(--text); }
+
+.auth-card:not(:has(#fs-personal :invalid)) [data-seg="personal"] .sector-bar::after,
+.auth-card:not(:has(#fs-contact :invalid)) [data-seg="contact"] .sector-bar::after,
+.auth-card:not(:has(#fs-security :invalid)) [data-seg="security"] .sector-bar::after { transform: scaleX(1); }
+
+.auth-card:not(:has(#fs-personal :invalid)) [data-seg="personal"] .micro,
+.auth-card:not(:has(#fs-contact :invalid)) [data-seg="contact"] .micro,
+.auth-card:not(:has(#fs-security :invalid)) [data-seg="security"] .micro { color: var(--green); }
+
+.auth-card .register-form { gap: 28px; }
+
+.fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.fieldset legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    font-stretch: 108%;
+}
+.fieldset legend + * { clear: both; }
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.span-2 { grid-column: 1 / -1; }
+
+.register-form .form-message { margin-bottom: -8px; }
+
+@media (max-width: 560px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .auth-card .register-form { gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sector-bar::after { transition-duration: 1ms; }
+}

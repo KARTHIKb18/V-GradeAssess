@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-no-enter>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07090D">
+    <title>V-GradeAssess</title>
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="assets/css/core.css">
+    <link rel="stylesheet" href="assets/css/splash.css">
+    <script src="assets/js/ui/theme.js"></script>
+</head>
+<body class="splash-page">
+    <main class="splash ink" aria-labelledby="splash-title">
+        <div class="aurora is-local" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas class="streaks" aria-hidden="true"></canvas>
+        <div class="splash-scan" aria-hidden="true"></div>
+
+        <div class="splash-floats" aria-hidden="true">
+            <span class="float" data-depth="0.9" style="--x: 17%; --y: 25%;"><span class="float-card glass"><span class="micro">Score</span><b class="num tone-brand" data-roll>92.4</b></span></span>
+            <span class="float" data-depth="0.55" style="--x: 80%; --y: 21%;"><span class="float-card glass"><span class="micro">Time taken</span><b class="num" data-float-clock>18:42.6</b></span></span>
+            <span class="float" data-depth="1" style="--x: 85%; --y: 62%;"><span class="float-card glass"><span class="micro">Rank</span><b class="num tone-pink" data-roll>P7</b></span></span>
+            <span class="float float-far" data-depth="0.4" style="--x: 11%; --y: 64%;"><span class="float-card glass"><span class="micro">Gain</span><b class="num tone-green" data-roll>+4.2</b></span></span>
+            <span class="float float-far" data-depth="0.7" style="--x: 26%; --y: 87%;"><span class="float-card glass"><span class="micro">Predicted</span><b class="num tone-cyan" data-roll>81 ±4</b></span></span>
+            <span class="float float-far" data-depth="0.5" style="--x: 72%; --y: 88%;"><span class="float-card glass"><span class="micro">Accuracy</span><b class="num tone-green" data-roll>86%</b></span></span>
+        </div>
+
+        <div class="splash-core">
+            <span class="halo splash-halo"><span class="lens lens-xl splash-lens"><img src="assets/images/logo.png" alt=""><span class="lens-sheen"></span></span></span>
+            <h1 class="splash-word" id="splash-title">V-Grade<span class="grad-text">Assess</span></h1>
+            <p class="splash-tagline">Timed aptitude tests · Rank list · Predicted scores</p>
+
+            <div class="splash-timing glass" aria-hidden="true">
+                <span class="splash-clock num" data-clock>00:00.00</span>
+                <ol class="splash-sectors">
+                    <li><i class="bar"></i><span class="micro">S1</span></li>
+                    <li><i class="bar"></i><span class="micro">S2</span></li>
+                    <li><i class="bar"></i><span class="micro">S3</span></li>
+                </ol>
+                <span class="splash-state micro" data-state>Loading</span>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" data-status>Loading V-GradeAssess</p>
+        </div>
+
+        <noscript><p class="splash-noscript"><a href="log.html">Continue to login</a></p></noscript>
+    </main>
+
+    <div class="curtain" aria-hidden="true">
+        <div class="curtain-core"><span class="lens"><img src="assets/images/logo.png" alt=""></span><span class="sector-ring"><i></i><i></i><i></i></span></div>
+    </div>
+    <span class="curtain-line" aria-hidden="true"></span>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/ui/motion.js"></script>
+    <script src="assets/js/ui/page.js"></script>
+    <script src="assets/js/ui/splash.js"></script>
+</body>
+</html>

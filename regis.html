@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F2F4F7">
+    <title>V-GradeAssess | Register</title>
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="assets/css/core.css">
+    <link rel="stylesheet" href="assets/css/auth-shell.css">
+    <link rel="stylesheet" href="assets/css/regis.css">
+    <script src="assets/js/ui/theme.js"></script>
+</head>
+
+
+    <body class="auth-page auth-register">
+    <div class="curtain" aria-hidden="true">
+        <div class="curtain-core"><span class="lens"><img src="assets/images/logo.png" alt=""></span><span class="sector-ring"><i></i><i></i><i></i></span></div>
+    </div>
+    <span class="curtain-line" aria-hidden="true"></span>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="auth">
+        <aside class="stage ink" aria-label="About V-GradeAssess">
+            <div class="aurora is-local" aria-hidden="true"><i></i><i></i><i></i></div>
+            <canvas class="streaks" aria-hidden="true"></canvas>
+            <div class="brand">
+                <span class="halo"><span class="lens lens-sm"><img src="assets/images/logo.png" alt=""><span class="lens-sheen"></span></span></span>
+                <span class="wordmark">V-GradeAssess</span>
+            </div>
+
+            <div class="stage-copy" data-enter>
+                <h2 class="stage-title">You're just 30 seconds away from making a <span class="grad-text">wise&nbsp;decision.</span></h2>
+                <p class="stage-lead">Create your student account to take timed aptitude tests, compare your rank and see a predicted score for every skill.</p>
+            </div>
+
+            <figure class="preview glass" data-enter>
+                <figcaption class="preview-head">
+                    <span class="preview-title">
+                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 18 9 12.5l3 3 3.5-3.5"/><path d="M17.5 10l3-3" stroke-dasharray="2 2.5"/></svg>
+                        Skill forecast
+                    </span>
+                    <span class="chip"><span class="dot"></span>Preview · sample data</span>
+                </figcaption>
+                <ul class="preview-skills" data-preview-skills aria-hidden="true"></ul>
+            </figure>
+        </aside>
+
+        <main class="form-pane" aria-labelledby="register-title">
+            <div class="form-pane-top">
+                <button class="icon-btn theme-toggle glass" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <g class="sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></g>
+                        <path class="moon" d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="auth-card auth-card-wide glass" data-shake>
+                <div class="auth-head" data-enter>
+                    <h1 id="register-title" class="register-heading">Register as a student</h1>
+                    <p class="auth-sub">Three short sections. Age and address are optional.</p>
+                </div>
+
+                <ol class="sectors" aria-hidden="true" data-enter>
+                    <li data-seg="personal"><span class="sector-bar"></span><span class="micro">Personal</span></li>
+                    <li data-seg="contact"><span class="sector-bar"></span><span class="micro">Contact</span></li>
+                    <li data-seg="security"><span class="sector-bar"></span><span class="micro">Security</span></li>
+                </ol>
+
+                <form id="register-form" class="register-form">
+                    <fieldset class="fieldset" id="fs-personal" data-enter>
+                        <legend>Personal details</legend>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="first-name">First name</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+                                    <input class="input" type="text" id="first-name" name="firstName" autocomplete="given-name" maxlength="50" required>
+                                    <svg class="i valid-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter your first name.</p>
+                            </div>
+                            <div class="field">
+                                <label for="last-name">Last name</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+                                    <input class="input" type="text" id="last-name" name="lastName" autocomplete="family-name" maxlength="50" required>
+                                    <svg class="i valid-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter your last name.</p>
+                            </div>
+                            <div class="field">
+                                <label for="age">Age <span class="opt">(optional)</span></label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                                    <input class="input" type="number" id="age" name="age" placeholder="e.g. 21" min="5" max="99">
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter an age from 5 to 99.</p>
+                            </div>
+                            <div class="field">
+                                <span class="label" id="gender-label">Gender</span>
+                                <div class="segmented" role="radiogroup" aria-labelledby="gender-label">
+                                    <label><input type="radio" name="gender" value="Male" checked><span>Male</span></label>
+                                    <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="fieldset" id="fs-contact" data-enter>
+                        <legend>Contact</legend>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="email">Email address</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.75 7.25 8.25 6 8.25-6"/></svg>
+                                    <input class="input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+                                    <svg class="i valid-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter a valid email address.</p>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone number</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.75" width="12" height="18.5" rx="2.5"/><path d="M10.5 17.5h3"/></svg>
+                                    <input class="input" type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{10}" title="Enter a 10-digit phone number" maxlength="10" required>
+                                    <svg class="i valid-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter a 10-digit phone number.</p>
+                            </div>
+                            <div class="field span-2">
+                                <label for="address">Address <span class="opt">(optional)</span></label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                    <input class="input" type="text" id="address" name="address" placeholder="Street, city" autocomplete="street-address" maxlength="200">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="fieldset" id="fs-security" data-enter>
+                        <legend>Account security</legend>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="password">Password</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+                                    <input class="input" type="password" id="password" name="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+                                    <button class="reveal" type="button" aria-controls="password" aria-pressed="false" aria-label="Show password">
+                                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12 18 18.25 12 18.25 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+                                    </button>
+                                </div>
+                                <p class="hint" id="password-hint">At least 8 characters.</p>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Use at least 8 characters.</p>
+                            </div>
+                            <div class="field">
+                                <label for="confirm-password">Confirm password</label>
+                                <div class="control">
+                                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+                                    <input class="input" type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" required>
+                                    <button class="reveal" type="button" aria-controls="confirm-password" aria-pressed="false" aria-label="Show password">
+                                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12 18 18.25 12 18.25 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+                                    </button>
+                                </div>
+                                <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Re-enter the same password.</p>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <p id="register-message" class="form-message error" role="alert"></p>
+                    <button type="submit" class="btn btn-primary btn-block" data-busy-label="Registering…" data-enter>
+                        <span class="btn-label">Register <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </button>
+                </form>
+
+                <p class="switch-link" data-enter>Already have an account? <a href="log.html">Login</a></p>
+            </div>
+        </main>
+    </div>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        Auth.redirectIfLoggedIn();
+
+        const form = document.getElementById('register-form');
+        const message = document.getElementById('register-message');
+        const { password, confirmPassword } = form.elements;
+
+        function checkPasswordsMatch() {
+            confirmPassword.setCustomValidity(confirmPassword.value === password.value ? '' : 'Passwords must match.');
+        }
+        password.addEventListener('input', checkPasswordsMatch);
+        confirmPassword.addEventListener('input', checkPasswordsMatch);
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const data = new FormData(form);
+            const profile = {
+                firstName: data.get('firstName').trim(),
+                lastName: data.get('lastName').trim(),
+                email: data.get('email'),
+                phone: data.get('phone'),
+                age: data.get('age'),
+                gender: data.get('gender'),
+                address: data.get('address').trim()
+            };
+            if (await Auth.registerUser(profile, data.get('password'))) {
+                location.href = 'log.html?registered=1';
+            } else {
+                message.textContent = 'An account with this email already exists.';
+            }
+        });
+    </script>
+    <script src="assets/js/ui/motion.js"></script>
+    <script src="assets/js/ui/page.js"></script>
+    <script src="assets/js/ui/auth-stage.js"></script>
+    </body>
+</html>
