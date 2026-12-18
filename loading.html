@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F4F5FB">
+    <title>V-GradeAssess | Loading test</title>
+    <link rel="icon" href="images/imglogo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/loading.css">
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>Auth.requireAuth();</script>
+</head>
+<body class="loading-page">
+    <div class="curtain" aria-hidden="true">
+        <div class="curtain-core"><span class="lens"><img src="images/imglogo.png" alt=""></span><span class="sector-ring"><i></i><i></i><i></i></span></div>
+    </div>
+    <span class="curtain-line" aria-hidden="true"></span>
+
+    <div class="scene">
+
+        <header class="topbar glass">
+            <div class="topbar-inner">
+                <a class="brand" href="dashboard.html">
+                    <span class="halo halo-sm"><span class="lens lens-xs"><img src="images/imglogo.png" alt=""></span></span>
+                    <span class="wordmark">V-GradeAssess</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="loading">
+            <section id="loading-state" class="prep" aria-busy="true" aria-labelledby="loading-title" data-enter>
+                <div class="orb" aria-hidden="true">
+                    <span class="orb-orbit"></span>
+                    <img class="dial-logo" src="images/imglogo.png" alt="">
+                    <span class="orb-value num" data-ui="progress-value">0%</span>
+                </div>
+                <h1 id="loading-title">Preparing your aptitude test</h1>
+                <p class="hint">This takes a few seconds. Please don't close this page.</p>
+                <div class="progress" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="progress-fill" class="progress-fill"></span>
+                </div>
+            </section>
+
+            <section id="done-state" class="card glass" aria-labelledby="done-title" hidden>
+                <span class="done-icon" aria-hidden="true">
+                    <svg class="i" viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 15h5"/></svg>
+                </span>
+                <h1 id="done-title" tabindex="-1">The test isn't open yet</h1>
+                <p class="hint">Please check back later. Your results will appear on your dashboard.</p>
+                <a class="home" href="dashboard.html">Back to dashboard</a>
+            </section>
+        </main>
+    </div>
+    <script>
+        (() => {
+            const DURATION_MS = 10000;
+            const fill = document.getElementById('progress-fill');
+            const bar = fill.parentElement;
+            const start = performance.now();
+
+            const tick = setInterval(() => {
+                const pct = Math.min(100, Math.round(((performance.now() - start) / DURATION_MS) * 100));
+                fill.style.width = `${pct}%`;
+                bar.setAttribute('aria-valuenow', pct);
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(tick);
+                document.getElementById('loading-state').hidden = true;
+                document.getElementById('done-state').hidden = false;
+                document.getElementById('done-title').focus();
+            }, DURATION_MS);
+        })();
+    </script>
+    <script src="js/motion.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/loading-ui.js"></script>
+</body>
+</html>

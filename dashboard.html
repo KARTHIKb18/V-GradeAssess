@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F4F5FB">
+    <title>V-GradeAssess | Dashboard</title>
+    <link rel="icon" href="images/imglogo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>Auth.requireAuth();</script>
+</head>
+<body class="dash-page">
+    <div class="curtain" aria-hidden="true">
+        <div class="curtain-core"><span class="lens"><img src="images/imglogo.png" alt=""></span><span class="sector-ring"><i></i><i></i><i></i></span></div>
+    </div>
+    <span class="curtain-line" aria-hidden="true"></span>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="topbar glass">
+        <div class="topbar-inner">
+            <a class="brand" href="dashboard.html">
+                <span class="halo halo-sm"><span class="lens lens-xs"><img src="images/imglogo.png" alt=""></span></span>
+                <span class="wordmark">V-GradeAssess</span>
+            </a>
+            <div class="topbar-actions">
+                <button class="icon-btn theme-toggle glass" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <g class="sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></g>
+                        <path class="moon" d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85Z"/>
+                    </svg>
+                </button>
+                <span class="user-chip" aria-hidden="true"><span class="avatar" data-ui="avatar"></span><span class="user-chip-name" data-ui="chip-name"></span></span>
+                <button id="logout" class="btn btn-ghost btn-sm logout" type="button">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h3"/><path d="M14.5 16.5 19 12l-4.5-4.5M19 12H9"/></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="intro" data-enter>
+            <div class="intro-text">
+                <h1>Welcome, <span id="user-name" class="grad-text"></span></h1>
+                <p class="intro-sub">Here's how your aptitude tests are going.</p>
+                <p id="sample-note" class="note" hidden>Showing sample results until your test scores are recorded here.</p>
+            </div>
+            <!-- GOOGLE FORM LINK: paste the form URL into href, e.g. https://forms.gle/xxxx or https://docs.google.com/forms/d/e/xxxx/viewform -->
+            <a id="take-test" class="take-test" href="" target="_blank" rel="noopener noreferrer">Take aptitude test</a>
+        </div>
+
+        <section class="panel glass-lite stats" aria-label="Performance summary" data-enter>
+            <div class="stat tone-tests">
+                <p class="stat-label"><span class="stat-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5v-1h6v1M9 13l2 2 4-4"/></svg></span>Tests attended</p>
+                <p class="stat-value" id="stat-tests"></p>
+                <div class="stat-viz" data-ui="viz-tests" aria-hidden="true"></div>
+            </div>
+            <div class="stat tone-time">
+                <p class="stat-label"><span class="stat-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2 1.5M10 2.5h4M18.5 6.5 20 5"/></svg></span>Avg. time taken</p>
+                <p class="stat-value" id="stat-time"></p>
+                <p class="stat-sub" id="stat-time-sub"></p>
+                <div class="stat-viz" data-ui="viz-time" aria-hidden="true"></div>
+            </div>
+            <div class="stat tone-marks">
+                <p class="stat-label"><span class="stat-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Avg. marks</p>
+                <p class="stat-value" id="stat-marks"></p>
+                <p class="stat-sub" id="stat-marks-sub"></p>
+                <div class="stat-viz" data-ui="viz-marks" aria-hidden="true"></div>
+            </div>
+            <div class="stat tone-rank">
+                <p class="stat-label"><span class="stat-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 20.5v-9h6v9M3.5 20.5v-5H9M15 20.5V14h5.5v6.5M2.5 20.5h19"/></svg></span>Current rank</p>
+                <p class="stat-value" id="stat-rank"></p>
+                <p class="stat-sub" id="stat-rank-sub"></p>
+                <div class="stat-viz" data-ui="viz-rank" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <div class="board">
+            <div class="board-col">
+                <section class="panel glass-lite" aria-labelledby="trend-title" data-enter>
+                    <div class="panel-head">
+                        <h2 id="trend-title"><span class="h-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17.5 9 12l3.5 3.5 8-8"/><path d="M15 7.5h5.5V13"/></svg></span>Score trend</h2>
+                        <p class="legend" aria-hidden="true"><span class="key key-score">Score</span><span class="key key-pred">Predicted</span></p>
+                    </div>
+                    <div id="trend-chart" class="chart"></div>
+                </section>
+
+                <section class="panel glass-lite" aria-labelledby="predict-title" data-enter>
+                    <div class="panel-head">
+                        <h2 id="predict-title"><span class="h-icon h-icon-cyan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 18 9 12.5l3 3 3.5-3.5"/><path d="M17.5 10l3-3" stroke-dasharray="2 2.5"/></svg></span>Predicted skill performance</h2>
+                        <span class="chip chip-cyan"><span class="dot"></span>Forecast</span>
+                    </div>
+                    <p class="lead" id="predict-summary"></p>
+                    <ul class="skills" id="skill-list"></ul>
+                    <p class="fine">Prediction extends each skill's score trend one test ahead. Bar shows your last-3-test average; the marker shows the prediction.</p>
+                </section>
+            </div>
+
+            <div class="board-col">
+                <section class="panel glass-lite" aria-labelledby="rank-title" data-enter>
+                    <div class="panel-head">
+                        <h2 id="rank-title"><span class="h-icon h-icon-pink"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 20.5v-9h6v9M3.5 20.5v-5H9M15 20.5V14h5.5v6.5M2.5 20.5h19"/></svg></span>Rank list</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="tower">
+                            <thead><tr><th scope="col" class="num">#</th><th scope="col">Candidate</th><th scope="col" class="num">Tests</th><th scope="col" class="num">Avg. marks</th><th scope="col" class="num">Avg. time</th></tr></thead>
+                            <tbody id="rank-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel glass-lite" aria-labelledby="history-title" data-enter>
+                    <div class="panel-head">
+                        <h2 id="history-title"><span class="h-icon h-icon-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Test history</h2>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="history">
+                            <thead><tr><th scope="col">Test</th><th scope="col">Date</th><th scope="col" class="num">Time taken</th><th scope="col" class="num">Marks</th></tr></thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="panel glass-lite profile" aria-labelledby="profile-title" data-enter>
+            <div class="profile-head">
+                <span class="avatar avatar-lg" data-ui="avatar-lg" aria-hidden="true"></span>
+                <h2 id="profile-title">Your profile</h2>
+            </div>
+            <dl>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Name</dt><dd data-field="fullName"></dd></div>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.75 7.25 8.25 6 8.25-6"/></svg>Email</dt><dd data-field="email"></dd></div>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.75" width="12" height="18.5" rx="2.5"/><path d="M10.5 17.5h3"/></svg>Phone</dt><dd data-field="phone"></dd></div>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Age</dt><dd data-field="age"></dd></div>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>Gender</dt><dd data-field="gender"></dd></div>
+                <div><dt><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Address</dt><dd data-field="address"></dd></div>
+            </dl>
+        </section>
+    </main>
+    <script src="js/assessments.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Without a valid Google Forms URL, the button goes to the in-app loading page instead.
+        const testLink = document.getElementById('take-test');
+        if (!/^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/.test(testLink.getAttribute('href').trim())) {
+            testLink.href = 'loading.html';
+            testLink.removeAttribute('target');
+            testLink.removeAttribute('rel');
+        }
+    </script>
+    <script src="js/motion.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/dashboard-ui.js"></script>
+</body>
+</html>

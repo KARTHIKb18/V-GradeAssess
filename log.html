@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F2F4F7">
+    <title>V-GradeAssess | LogIn</title>
+    <link rel="icon" href="images/imglogo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/log.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="auth-page login-page">
+    <div class="login-shell">
+        <section class="login-hero" aria-labelledby="hero-title">
+            <div class="brand">
+                <img width="36" height="36" src="images/imglogo.png" alt="">
+                <span class="wordmark">V-GradeAssess</span>
+            </div>
+
+            <div class="hero-copy">
+                <h2 id="hero-title" class="hero-title">
+                    <span class="line" style="--l:0"><span>Know where</span></span>
+                    <span class="line" style="--l:1"><span>you <span class="hl">stand.</span></span></span>
+                </h2>
+                <p class="hero-lead">Take timed aptitude tests, see where you rank, and track your predicted scores.</p>
+            </div>
+
+            <figure class="dist">
+                <div class="dist-plot" aria-hidden="true">
+                    <i style="--h:3;--n:0"></i><i style="--h:3;--n:1"></i><i style="--h:3;--n:2"></i><i style="--h:4;--n:3"></i>
+                    <i style="--h:5;--n:4"></i><i style="--h:5;--n:5"></i><i style="--h:6;--n:6"></i><i style="--h:7;--n:7"></i>
+                    <i style="--h:9;--n:8"></i><i style="--h:10;--n:9"></i><i style="--h:13;--n:10"></i><i style="--h:14;--n:11"></i>
+                    <i style="--h:16;--n:12"></i><i style="--h:17;--n:13"></i><i style="--h:19;--n:14"></i><i style="--h:20;--n:15"></i>
+                    <i style="--h:21;--n:16"></i><i style="--h:20;--n:17"></i><i style="--h:19;--n:18"></i><i style="--h:18;--n:19"></i>
+                    <i style="--h:16;--n:20"></i><i style="--h:15;--n:21"></i><i style="--h:12;--n:22"></i><i style="--h:11;--n:23"></i>
+                    <i style="--h:8;--n:24"></i><i style="--h:7;--n:25"></i><i style="--h:6;--n:26"></i><i style="--h:5;--n:27"></i>
+                </div>
+                <figcaption><span>Score distribution</span><span>Sample data</span></figcaption>
+            </figure>
+        </section>
+
+        <main class="login-pane" aria-labelledby="login-title">
+            <div class="login-pane-top">
+                <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <g class="sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></g>
+                        <path class="moon" d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="login-card" data-shake>
+                <div class="auth-head">
+                    <h1 id="login-title">Welcome back</h1>
+                    <p class="auth-sub">Sign in to see your tests, rank and predicted scores.</p>
+                </div>
+
+                <p id="login-message" class="form-message" role="alert"></p>
+
+                <form id="login-form">
+                    <div class="field">
+                        <label for="login-email">Email address</label>
+                        <div class="control">
+                            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.75 7.25 8.25 6 8.25-6"/></svg>
+                            <input class="input" id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+                        </div>
+                        <p class="error-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg>Enter a valid email address.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <div class="control">
+                            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+                            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+                            <button class="reveal" type="button" aria-controls="login-password" aria-pressed="false" aria-label="Show password">
+                                <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12 18 18.25 12 18.25 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block sign-in" type="submit" data-busy-label="Signing in…">
+                        <span class="btn-label">Sign in <svg class="i arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                    </button>
+                </form>
+
+                <p class="switch-link">Don't have an account? <a href="regis.html">Register</a></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        Auth.redirectIfLoggedIn();
+
+        const form = document.getElementById('login-form');
+        const message = document.getElementById('login-message');
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `form-message ${type}`;
+        }
+
+        if (new URLSearchParams(location.search).has('registered')) {
+            showMessage('Registration successful. Please log in.', 'success');
+        }
+
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const { email, password } = form.elements;
+            if (await Auth.loginUser(email.value, password.value)) {
+                location.href = 'dashboard.html';
+            } else {
+                showMessage('Invalid email or password.', 'error');
+                password.value = '';
+                password.focus();
+            }
+        });
+    </script>
+    <script src="js/motion.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>astra-UI | Loading demo</title>
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/loading.css">
+    <script src="js/theme.js"></script>
+</head>
+<body class="loading-page">
+    <div class="scene">
+        <header class="topbar glass"><div class="topbar-inner"><span class="wordmark">V-GradeAssess</span><span>Loading demo</span></div></header>
+        <main class="loading">
+            <section class="prep" id="preview" aria-labelledby="preview-title">
+                <div class="orb" aria-hidden="true"><span class="orb-orbit"></span><img class="dial-logo" src="images/imglogo.png" alt=""><span class="orb-value num" data-ui="progress-value">0%</span></div>
+                <h1 id="preview-title" tabindex="-1">Preparing your aptitude test</h1>
+                <p class="hint">This takes a few seconds. Please don't close this page.</p>
+                <div class="progress" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-fill"></span></div>
+            </section>
+            <section class="card glass" id="done-state" aria-labelledby="done-title" hidden>
+                <span class="done-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 15h5"/></svg></span>
+                <h1 id="done-title" tabindex="-1">The test isn't open yet</h1>
+                <p class="hint">Please check back later. Your results will appear on your dashboard.</p>
+                <button class="home" type="button" id="replay">Replay demo</button>
+            </section>
+        </main>
+    </div>
+    <script src="js/motion.js"></script>
+    <script src="js/loading-ui.js"></script>
+    <script>
+        const preview = document.querySelector('#preview');
+        const done = document.querySelector('#done-state');
+        const bar = document.querySelector('.progress');
+        const fill = document.querySelector('.progress-fill');
+        function play(event) {
+            done.hidden = true;
+            preview.hidden = false;
+            if (event) document.querySelector('#preview-title').focus();
+            const start = performance.now();
+            function update() {
+                const percent = Math.min(100, Math.floor((performance.now() - start) / 100));
+                bar.setAttribute('aria-valuenow', percent);
+                fill.style.width = `${percent}%`;
+                if (percent < 100) return;
+                clearInterval(timer);
+                preview.hidden = true;
+                done.hidden = false;
+                document.querySelector('#done-title').focus();
+            }
+            const timer = setInterval(update, 100);
+            update();
+        }
+        document.querySelector('#replay').addEventListener('click', play);
+        play();
+    </script>
+</body>
+</html>
